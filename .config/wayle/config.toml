@@ -38,7 +38,7 @@ label-color = "fg-default"
 left-click = "niri msg action switch-layout next || mmsg dispatch switch_keyboard_layout"
 
 [modules.keyboard-input.layout-alias-map]
-Russian = "ru"
+"Russian" = "ru"
 "English (US)" = "en"
 
 [modules.niri-workspaces]
@@ -48,7 +48,7 @@ app-icons-dedupe = false
 active-color = "#d65d0e"
 
 [modules.mango-workspaces]
-display-mode = "none"
+display-mode = "label"
 app-icons-show = true
 app-icons-dedupe = false
 active-color = "#d65d0e"
