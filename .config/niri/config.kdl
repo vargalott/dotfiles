@@ -89,7 +89,7 @@ binds {
 
   // application bindings
   Mod+T             { spawn "kitty"; }
-  Mod+E             { spawn "thunar"; }
+  Mod+E             { spawn "luciole"; }
   Mod+B             { spawn "zen-browser"; }
   Mod+L             { spawn "hyprlock"; }
   Mod+R             { spawn-sh "$HOME/.config/scripts/fuzzel/applications.menu.sh"; }
