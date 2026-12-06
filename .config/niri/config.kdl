@@ -282,7 +282,10 @@ overview {
 // https://niri-wm.github.io/niri/Configuration%3A-Layer-Rules.html
 //
 
-window-rule { open-maximized false; }
+window-rule {
+  clip-to-geometry true;
+  open-maximized false;
+}
 
 // always maximized
 window-rule {
