@@ -3,3 +3,13 @@ schema_version = 1
 [browser]
 show_preview = false
 show_sidebar = true
+always_show_full_path = true
+chooser_show_hidden = true
+corner_radius_scale = 0.0
+density = "comfortable"
+reduce_animations = true
+remember_recent = false
+show_network = false
+show_recent = false
+terminal_command = "kitty"
+view_mode = "list"
