@@ -39,7 +39,8 @@ output "HDMI-A-1" {
 spawn-at-startup      "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 spawn-at-startup      "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup      "wayle" "shell"
-spawn-at-startup      "awww-daemon"
+spawn-at-startup      "waypaper" "--restore"
+// spawn-at-startup      "awww-daemon"
 // spawn-sh-at-startup   "$HOME/.config/scripts/waybar/waybar.sh"
 // spawn-at-startup      "thunar" "--daemon"
 // spawn-at-startup      "dunst"
@@ -95,10 +96,7 @@ binds {
   Mod+R             { spawn-sh "$HOME/.config/scripts/fuzzel/applications.menu.sh"; }
   Mod+P             { spawn-sh "$HOME/.config/scripts/fuzzel/power.menu.sh"; }
   Mod+J             { spawn-sh "$HOME/.config/scripts/theme.sh"; }
-  Mod+U             { spawn-sh "kitty -T 'fzf wallpapers' -e $HOME/.config/scripts/fzf/wallpaper.menu.sh"; }
-  // Mod+Y             { spawn-sh "$HOME/.config/scripts/waybar.sh"; }
-  // Mod+R             { spawn-sh "kitty -T 'fzf applications' -e $HOME/.config/scripts/fzf/applications.menu.sh"; }
-  // Mod+P             { spawn-sh "kitty -T 'fzf power' -e $HOME/.config/scripts/fzf/power.menu.sh"; }
+  Mod+U             { spawn "waypaper"; }
 
   // finer adjustments
   Mod+Minus         { set-column-width "-10%"; }
@@ -322,7 +320,7 @@ window-rule {
   match app-id="^org.pulseaudio.pavucontrol$"
   match app-id="^mpv$"
   match app-id="^imv$"
-  match app-id="^kitty$" title="^fzf wallpapers$"
+  match app-id="^waypaper$"
   open-floating true
   default-column-width    { fixed 800; }
   default-window-height   { fixed 600; }
@@ -332,31 +330,6 @@ window-rule {
 window-rule {
   match app-id="^org.telegram.desktop$" at-startup=true
   open-focused false
-}
-
-// always floating fixed size kitty+fzf/menu.sh
-window-rule {
-  match app-id="^kitty$" title="^fzf applications$"
-  open-floating true
-  default-column-width    { fixed 400; }
-  default-window-height   { fixed 300; }
-}
-
-// always floating fixed size kitty+fzf/powermenu.sh
-window-rule {
-  match app-id="^kitty$" title="^fzf power$"
-  open-floating true
-  default-column-width    { fixed 125; }
-  default-window-height   { fixed 100; }
-}
-
-// always floating fixed size at the corner cava in kitty
-window-rule {
-  match app-id="^kitty$" title="^cava$"
-  open-floating true
-  default-floating-position x=10 y=10 relative-to="top-right"
-  default-column-width    { fixed 500; }
-  default-window-height   { fixed 200; }
 }
 
 // always floating at the corner steam notifications
@@ -371,12 +344,6 @@ window-rule {
   match app-id="^steam_app_.*$"
   open-maximized true
   open-floating false
-}
-
-// always fullscreen waydroid
-window-rule {
-  match app-id="^Waydroid$"
-  open-fullscreen true
 }
 
 // awww at the backdrop
