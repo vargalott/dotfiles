@@ -16,7 +16,8 @@ stow -v .
 #### software list
 ```sh
 niri
-mango (experimental)
+mango
+umbriel (wip)
 
 zsh
 oh-my-posh
