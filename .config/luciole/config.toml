@@ -12,4 +12,3 @@ remember_recent = false
 show_network = false
 show_recent = false
 terminal_command = "kitty"
-view_mode = "list"

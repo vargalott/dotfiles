@@ -85,7 +85,7 @@ gestures { hot-corners { off; }; }
 //
 
 binds {
-  // Help
+  // help
   Mod+Shift+Slash   { show-hotkey-overlay; }
 
   // application bindings
