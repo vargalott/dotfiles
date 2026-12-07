@@ -5,6 +5,9 @@ Pictures/wallpapers/wallpaper.current
 .local/share/icons/gruvbox-icons-dark/icon-theme.cache
 .local/share/icons/gruvbox-icons-light/icon-theme.cache
 
+.config/luciole/settings.toml
+.config/wayle/runtime.toml
+
 # symlinks
 .config/gtk-4.0/assets
 .config/gtk-4.0/gtk-dark.css
