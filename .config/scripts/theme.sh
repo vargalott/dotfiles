@@ -92,11 +92,21 @@ case $CURRENT_THEME in
   *) ;;
 esac
 
-# app reloads
 touch $HOME/.config/wayle/config.toml
-kill -SIGUSR1 $(pidof kitty)
-# kill $(pidof Telegram) && setsid -f Telegram -startintray
+case $CURRENT_THEME in
+  *dark*)
+    sed -i --follow-symlinks "s|^initial-color-theme=.*|initial-color-theme=light|" $HOME/.config/foot/foot.ini
+    pkill -USR2 -x foot
+    ;;
+  *light*)
+    sed -i --follow-symlinks "s|^initial-color-theme=.*|initial-color-theme=dark|" $HOME/.config/foot/foot.ini
+    pkill -USR1 -x foot
+    ;;
+  *) ;;
+esac
 
-# kill $(pidof dunst) && setsid -f dunst
-# $HOME/.config/scripts/waybar.sh
+# pkill -USR1 -x kitty
 # touch $HOME/.config/alacritty/alacritty.toml
+# pkill dunst && setsid -f dunst
+# $HOME/.config/scripts/waybar.sh
+# pkill Telegram && setsid -f Telegram -startintray
