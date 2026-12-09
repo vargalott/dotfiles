@@ -39,11 +39,7 @@ output "HDMI-A-1" {
 spawn-at-startup      "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 spawn-at-startup      "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup      "wayle" "shell"
-spawn-at-startup      "waypaper" "--restore"
-// spawn-at-startup      "awww-daemon"
-// spawn-sh-at-startup   "$HOME/.config/scripts/waybar/waybar.sh"
-// spawn-at-startup      "thunar" "--daemon"
-// spawn-at-startup      "dunst"
+spawn-at-startup      "awww-daemon"
 
 // applications
 spawn-at-startup      "zen-browser"
@@ -89,14 +85,14 @@ binds {
   Mod+Shift+Slash   { show-hotkey-overlay; }
 
   // application bindings
-  Mod+T             { spawn "kitty"; }
+  Mod+T             { spawn "foot"; }
   Mod+E             { spawn "luciole"; }
   Mod+B             { spawn "zen-browser"; }
   Mod+L             { spawn "hyprlock"; }
-  Mod+R             { spawn-sh "$HOME/.config/scripts/fuzzel/applications.menu.sh"; }
-  Mod+P             { spawn-sh "$HOME/.config/scripts/fuzzel/power.menu.sh"; }
+  Mod+R             { spawn-sh "$HOME/.config/scripts/fuzzel/applications.sh"; }
+  Mod+P             { spawn-sh "$HOME/.config/scripts/fuzzel/power.sh"; }
   Mod+J             { spawn-sh "$HOME/.config/scripts/theme.sh"; }
-  Mod+U             { spawn "waypaper"; }
+  Mod+U             { spawn-sh "$HOME/.config/scripts/wallpapers.sh"; }
 
   // finer adjustments
   Mod+Minus         { set-column-width "-10%"; }
@@ -326,10 +322,10 @@ window-rule {
 }
 
 // non-focused telegram when autostart
-window-rule {
-  match app-id="^org.telegram.desktop$" at-startup=true
-  open-focused false
-}
+// window-rule {
+//   match app-id="^org.telegram.desktop$" at-startup=true
+//   open-focused false
+// }
 
 // always floating at the corner steam notifications
 window-rule {
