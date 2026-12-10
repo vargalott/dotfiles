@@ -92,7 +92,7 @@ case $CURRENT_THEME in
   *) ;;
 esac
 
-touch $HOME/.config/wayle/config.toml
+pkill dunst && setsid -f dunst
 case $CURRENT_THEME in
   *dark*)
     sed -i --follow-symlinks "s|^initial-color-theme=.*|initial-color-theme=light|" $HOME/.config/foot/foot.ini
@@ -105,8 +105,8 @@ case $CURRENT_THEME in
   *) ;;
 esac
 
+# touch $HOME/.config/wayle/config.toml
 # pkill -USR1 -x kitty
 # touch $HOME/.config/alacritty/alacritty.toml
-# pkill dunst && setsid -f dunst
 # $HOME/.config/scripts/waybar.sh
 # pkill Telegram && setsid -f Telegram -startintray
