@@ -38,6 +38,7 @@ case $CURRENT_THEME in
     ln -sf gruvbox-dark.dunstrc           $HOME/.config/dunst/dunstrc
     ln -sf gruvbox-dark.menu.ini          $HOME/.config/fuzzel/menu.ini
     ln -sf gruvbox-dark.powermenu.ini     $HOME/.config/fuzzel/powermenu.ini
+    ln -sf dark.ini                       $HOME/.config/foot/mode.ini
     ln -sf gruvbox-dark.conf              $HOME/.config/kitty/theme.conf
     ln -sf gruvbox-dark.toml              $HOME/.config/luciole/colors.toml
     ln -sf gruvbox-dark.conf              $HOME/.config/mango/theme.conf
@@ -81,6 +82,7 @@ case $CURRENT_THEME in
     ln -sf gruvbox-light.dunstrc          $HOME/.config/dunst/dunstrc
     ln -sf gruvbox-light.menu.ini         $HOME/.config/fuzzel/menu.ini
     ln -sf gruvbox-light.powermenu.ini    $HOME/.config/fuzzel/powermenu.ini
+    ln -sf light.ini                      $HOME/.config/foot/mode.ini
     ln -sf gruvbox-light.conf             $HOME/.config/kitty/theme.conf
     ln -sf gruvbox-light.toml             $HOME/.config/luciole/colors.toml
     ln -sf gruvbox-light.conf             $HOME/.config/mango/theme.conf
@@ -94,14 +96,8 @@ esac
 
 pkill dunst && setsid -f dunst
 case $CURRENT_THEME in
-  *dark*)
-    sed -i --follow-symlinks "s|^initial-color-theme=.*|initial-color-theme=light|" $HOME/.config/foot/foot.ini
-    pkill -USR2 -x foot
-    ;;
-  *light*)
-    sed -i --follow-symlinks "s|^initial-color-theme=.*|initial-color-theme=dark|" $HOME/.config/foot/foot.ini
-    pkill -USR1 -x foot
-    ;;
+  *dark*)  pkill -USR2 -x foot ;;
+  *light*) pkill -USR1 -x foot ;;
   *) ;;
 esac
 
