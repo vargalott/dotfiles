@@ -46,3 +46,7 @@ timeout = 0
 background = "#fbf1c7"      # gruvbox-light(bg)
 foreground = "#3c3836"      # gruvbox-light(fg)
 frame_color = "#fb4934"     # gruvbox-light(red)
+
+[osd]
+stack_tag = osd
+history_ignore = yes

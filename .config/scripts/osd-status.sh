@@ -11,7 +11,7 @@ vol=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%d%%%s", $2 * 100 + 
 mic=$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED && echo " mic off")
 bat=""
 for b in /sys/class/power_supply/BAT*; do
-  [ -e "$b" ] && bat=" · bat $(cat "$b/capacity")%$( [ "$(cat "$b/status")" = Charging ] && echo +)"
+  [ -e "$b" ] && bat=" bat $(cat "$b/capacity")%$( [ "$(cat "$b/status")" = Charging ] && echo +)"
 done
 
 [ -n "$NIRI_SOCKET" ] && layout=$(niri msg -j keyboard-layouts | jq -r '.names[.current_idx]')
@@ -22,5 +22,4 @@ case "$layout" in
   Ukrainian*) layout=uk ;;
 esac
 
-notify-send -t 2500 -h string:x-dunst-stack-tag:osd \
-  "$(date '+%H:%M | %F %a')  $layout  $vol$mic$bat"
+notify-send -t 2500 -h string:x-dunst-stack-tag:osd "$(date '+%H:%M | %F %a') | $layout | $vol$mic$bat"
