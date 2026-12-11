@@ -16,6 +16,7 @@ Pictures/wallpapers/wallpaper.current
 .config/dunst/dunstrc
 .config/fuzzel/menu.ini
 .config/fuzzel/powermenu.ini
+.config/foot/mode.ini
 .config/kitty/theme.conf
 .config/luciole/colors.toml
 .config/mango/theme.conf
