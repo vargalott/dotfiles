@@ -2,6 +2,7 @@
 # set -euxo pipefail
 
 CURRENT_THEME=$(gsettings get org.gnome.desktop.interface color-scheme | tr -d "'")
+
 case $CURRENT_THEME in
   "prefer-light"|"default")
     # gtk general
@@ -47,6 +48,7 @@ case $CURRENT_THEME in
     ln -sf gruvbox-dark.toml              $HOME/.config/wayle/themes/theme.toml
     ln -sf gruvbox-dark.css               $HOME/.config/wofi/colors.css
   ;;
+
   "prefer-dark")
     # gtk general
     gsettings set org.gnome.desktop.interface color-scheme  "prefer-light"
@@ -91,6 +93,7 @@ case $CURRENT_THEME in
     ln -sf gruvbox-light.toml             $HOME/.config/wayle/themes/theme.toml
     ln -sf gruvbox-light.css              $HOME/.config/wofi/colors.css
   ;;
+
   *) ;;
 esac
 
