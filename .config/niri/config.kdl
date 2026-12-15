@@ -89,8 +89,8 @@ binds {
   Mod+E             { spawn "luciole"; }
   Mod+B             { spawn "zen-browser"; }
   Mod+L             { spawn "hyprlock"; }
-  Mod+R             { spawn-sh "$HOME/.config/scripts/fuzzel/applications.sh"; }
-  Mod+P             { spawn-sh "$HOME/.config/scripts/fuzzel/power.sh"; }
+  Mod+R             { spawn-sh "$HOME/.config/scripts/dmenu.sh app"; }
+  Mod+P             { spawn-sh "$HOME/.config/scripts/dmenu.sh power"; }
   Mod+J             { spawn-sh "$HOME/.config/scripts/theme.sh"; }
   Mod+U             { spawn-sh "$HOME/.config/scripts/wallpapers.sh"; }
   Mod+W             { spawn-sh "$HOME/.config/scripts/osd-status.sh"; }
