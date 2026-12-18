@@ -36,14 +36,14 @@ output "HDMI-A-1" {
 //
 
 // core
-spawn-at-startup      "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
-spawn-at-startup      "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-at-startup      "dunst"
-spawn-at-startup      "awww-daemon"
+spawn-at-startup   "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
+spawn-at-startup   "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup   "dunst"
+spawn-at-startup   "awww-daemon"
 
 // applications
-spawn-at-startup      "zen-browser"
-spawn-at-startup      "Telegram" "-startintray"
+spawn-at-startup   "zen-browser"
+spawn-at-startup   "Telegram" "-startintray"
 
 
 //
@@ -82,37 +82,37 @@ gestures { hot-corners { off; }; }
 
 binds {
   // help
-  Mod+Shift+Slash   { show-hotkey-overlay; }
+  Mod+Shift+Slash  { show-hotkey-overlay; }
 
   // application bindings
-  Mod+T             { spawn "foot"; }
-  Mod+E             { spawn "luciole"; }
-  Mod+B             { spawn "zen-browser"; }
-  Mod+L             { spawn "hyprlock"; }
-  Mod+R             { spawn-sh "$HOME/.config/scripts/dmenu.sh app"; }
-  Mod+P             { spawn-sh "$HOME/.config/scripts/dmenu.sh power"; }
-  Mod+J             { spawn-sh "$HOME/.config/scripts/theme.sh"; }
-  Mod+U             { spawn-sh "$HOME/.config/scripts/wallpapers.sh"; }
-  Mod+W             { spawn-sh "$HOME/.config/scripts/osd.sh"; }
+  Mod+T            { spawn "foot"; }
+  Mod+E            { spawn "luciole"; }
+  Mod+B            { spawn "zen-browser"; }
+  Mod+L            { spawn "hyprlock"; }
+  Mod+R            { spawn-sh "$HOME/.config/scripts/dmenu.sh app"; }
+  Mod+P            { spawn-sh "$HOME/.config/scripts/dmenu.sh power"; }
+  Mod+J            { spawn-sh "$HOME/.config/scripts/theme.sh"; }
+  Mod+U            { spawn-sh "$HOME/.config/scripts/wallpapers.sh"; }
+  Mod+W            { spawn-sh "$HOME/.config/scripts/osd.sh"; }
 
   // finer adjustments
-  Mod+Minus         { set-column-width "-10%"; }
-  Mod+Equal         { set-column-width "+10%"; }
-  Mod+Shift+Minus   { set-window-height "-10%"; }
-  Mod+Shift+Equal   { set-window-height "+10%"; }
+  Mod+Minus        { set-column-width "-10%"; }
+  Mod+Equal        { set-column-width "+10%"; }
+  Mod+Shift+Minus  { set-window-height "-10%"; }
+  Mod+Shift+Equal  { set-window-height "+10%"; }
 
-  Mod+D             { switch-preset-column-width; }
-  Mod+Shift+D       { switch-preset-window-height; }
-  Mod+Shift+F       { maximize-column; }
-  Mod+Ctrl+F        { expand-column-to-available-width; }
+  Mod+D            { switch-preset-column-width; }
+  Mod+Shift+D      { switch-preset-window-height; }
+  Mod+Shift+F      { maximize-column; }
+  Mod+Ctrl+F       { expand-column-to-available-width; }
 
   // screenshots
-  Print             { screenshot-screen; }
-  Mod+Print         { screenshot-window; }
-  Shift+Print       { screenshot; }
+  Print            { screenshot-screen; }
+  Mod+Print        { screenshot-window; }
+  Shift+Print      { screenshot; }
 
   // keyboard layout
-  Mod+Space         { spawn-sh "niri msg action switch-layout next && $HOME/.config/scripts/osd.sh"; }
+  Mod+Space        { spawn-sh "niri msg action switch-layout next && $HOME/.config/scripts/osd.sh"; }
 
   // multimedia keys
   XF86AudioRaiseVolume allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh volume-up"; }
@@ -174,35 +174,35 @@ binds {
   // "best effort"; trying to refer to a workspace index bigger than
   // the current workspace count will instead refer to the bottommost
   // (empty) workspace.
-  Mod+1         { focus-workspace 1; }
-  Mod+2         { focus-workspace 2; }
-  Mod+3         { focus-workspace 3; }
-  Mod+4         { focus-workspace 4; }
-  Mod+5         { focus-workspace 5; }
-  Mod+6         { focus-workspace 6; }
-  Mod+7         { focus-workspace 7; }
-  Mod+8         { focus-workspace 8; }
-  Mod+9         { focus-workspace 9; }
-  Mod+Shift+1   { move-column-to-workspace 1; }
-  Mod+Shift+2   { move-column-to-workspace 2; }
-  Mod+Shift+3   { move-column-to-workspace 3; }
-  Mod+Shift+4   { move-column-to-workspace 4; }
-  Mod+Shift+5   { move-column-to-workspace 5; }
-  Mod+Shift+6   { move-column-to-workspace 6; }
-  Mod+Shift+7   { move-column-to-workspace 7; }
-  Mod+Shift+8   { move-column-to-workspace 8; }
-  Mod+Shift+9   { move-column-to-workspace 9; }
+  Mod+1            { focus-workspace 1; }
+  Mod+2            { focus-workspace 2; }
+  Mod+3            { focus-workspace 3; }
+  Mod+4            { focus-workspace 4; }
+  Mod+5            { focus-workspace 5; }
+  Mod+6            { focus-workspace 6; }
+  Mod+7            { focus-workspace 7; }
+  Mod+8            { focus-workspace 8; }
+  Mod+9            { focus-workspace 9; }
+  Mod+Shift+1      { move-column-to-workspace 1; }
+  Mod+Shift+2      { move-column-to-workspace 2; }
+  Mod+Shift+3      { move-column-to-workspace 3; }
+  Mod+Shift+4      { move-column-to-workspace 4; }
+  Mod+Shift+5      { move-column-to-workspace 5; }
+  Mod+Shift+6      { move-column-to-workspace 6; }
+  Mod+Shift+7      { move-column-to-workspace 7; }
+  Mod+Shift+8      { move-column-to-workspace 8; }
+  Mod+Shift+9      { move-column-to-workspace 9; }
 
-  Mod+Escape    allow-inhibiting=false    { toggle-keyboard-shortcuts-inhibit; }
+  Mod+Escape allow-inhibiting=false       { toggle-keyboard-shortcuts-inhibit; }
 
-  Mod+Shift+P   { quit; }
+  Mod+Shift+P      { quit; }
   // Mod+Shift+P   { power-off-monitors; }
 }
 
 recent-windows {
   binds {
-    Mod+Tab         { next-window; }
-    Mod+Shift+Tab   { previous-window; }
+    Mod+Tab        { next-window; }
+    Mod+Shift+Tab  { previous-window; }
   }
 }
 
@@ -213,11 +213,11 @@ recent-windows {
 //
 
 environment {
-  GDK_BACKEND                           "wayland,x11,*"
-  QT_QPA_PLATFORM                       "wayland;xcb"
-  QT_QPA_PLATFORMTHEME                  "qt6ct"
-  QT_WAYLAND_DISABLE_WINDOWDECORATION   "1"
-  ELECTRON_OZONE_PLATFORM_HINT          "auto"
+  GDK_BACKEND                             "wayland,x11,*"
+  QT_QPA_PLATFORM                         "wayland;xcb"
+  QT_QPA_PLATFORMTHEME                    "qt6ct"
+  QT_WAYLAND_DISABLE_WINDOWDECORATION     "1"
+  ELECTRON_OZONE_PLATFORM_HINT            "auto"
 }
 
 
