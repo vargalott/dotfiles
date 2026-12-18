@@ -11,4 +11,4 @@ reduce_animations = true
 remember_recent = false
 show_network = false
 show_recent = false
-terminal_command = "kitty"
+terminal_command = "foot"
