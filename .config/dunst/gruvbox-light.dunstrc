@@ -7,8 +7,8 @@ follow = none
 stack_duplicates = false
 markup = full
 
-width = 350
-height = 0, 400
+width = (0, 350)
+height = (0, 400)
 corner_radius = 0
 frame_width = 3
 gap_size = 10

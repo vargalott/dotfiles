@@ -112,7 +112,7 @@ binds {
   Shift+Print      { screenshot; }
 
   // keyboard layout
-  Mod+Space        { spawn-sh "niri msg action switch-layout next && $HOME/.config/scripts/osd.sh"; }
+  Mod+Space        { spawn-sh "niri msg action switch-layout next && $HOME/.config/scripts/osd.sh toggle-layout"; }
 
   // multimedia keys
   XF86AudioRaiseVolume allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh volume-up"; }
