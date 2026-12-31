@@ -10,8 +10,8 @@ case $1 in
     selected=$(echo -e 'Shutdown\nReboot\nLock\nLogout\n' | \
       fuzzel -d --config ~/.config/fuzzel/powermenu.ini)
     case $selected in
-      Shutdown) systemctl poweroff ;;
-      Reboot)   systemctl reboot ;;
+      Shutdown) loginctl poweroff ;;
+      Reboot)   loginctl reboot ;;
       Lock)     hyprlock ;;
       Logout)   niri msg action quit -s || mmsg dispatch quit ;;
     esac
