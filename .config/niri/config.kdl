@@ -84,13 +84,13 @@ binds {
   // application bindings
   Mod+T            { spawn "foot"; }
   Mod+E            { spawn "luciole"; }
-  Mod+B            { spawn-sh "flatpak run org.ladybird.Ladybird"; }
+  Mod+B            { spawn "flatpak" "run" "org.ladybird.Ladybird"; }
   Mod+L            { spawn "hyprlock"; }
-  Mod+R            { spawn-sh "$HOME/.config/scripts/dmenu.sh app"; }
-  Mod+P            { spawn-sh "$HOME/.config/scripts/dmenu.sh power"; }
-  Mod+J            { spawn-sh "$HOME/.config/scripts/theme.sh"; }
-  Mod+U            { spawn-sh "$HOME/.config/scripts/wallpapers.sh"; }
-  Mod+W            { spawn-sh "$HOME/.config/scripts/osd.sh"; }
+  Mod+R            { spawn "~/.config/scripts/dmenu.sh" "app"; }
+  Mod+P            { spawn "~/.config/scripts/dmenu.sh" "power"; }
+  Mod+J            { spawn "~/.config/scripts/theme.sh"; }
+  Mod+U            { spawn "~/.config/scripts/wallpapers.sh"; }
+  Mod+W            { spawn "~/.config/scripts/osd.sh"; }
 
   // finer adjustments
   Mod+Minus        { set-column-width "-10%"; }
@@ -109,21 +109,21 @@ binds {
   Shift+Print      { screenshot; }
 
   // keyboard layout
-  Shift+Alt        { spawn-sh "$HOME/.config/scripts/osd.sh toggle-layout"; }
+  Shift+Alt        { spawn "~/.config/scripts/osd.sh" "toggle-layout"; }
 
   // multimedia keys
-  XF86AudioRaiseVolume   allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh volume-up"; }
-  XF86AudioLowerVolume   allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh volume-down"; }
-  XF86AudioMute          allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh volume-mute"; }
-  XF86AudioMicMute       allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh volume-mic"; }
-  XF86AudioPlay          allow-when-locked=true     { spawn-sh "playerctl play-pause"; }
-  XF86AudioStop          allow-when-locked=true     { spawn-sh "playerctl stop"; }
-  XF86AudioPrev          allow-when-locked=true     { spawn-sh "playerctl previous"; }
-  XF86AudioNext          allow-when-locked=true     { spawn-sh "playerctl next"; }
+  XF86AudioRaiseVolume   allow-when-locked=true     { spawn "~/.config/scripts/osd.sh" "volume-up"; }
+  XF86AudioLowerVolume   allow-when-locked=true     { spawn "~/.config/scripts/osd.sh" "volume-down"; }
+  XF86AudioMute          allow-when-locked=true     { spawn "~/.config/scripts/osd.sh" "volume-mute"; }
+  XF86AudioMicMute       allow-when-locked=true     { spawn "~/.config/scripts/osd.sh" "volume-mic"; }
+  XF86AudioPlay          allow-when-locked=true     { spawn "playerctl" "play-pause"; }
+  XF86AudioStop          allow-when-locked=true     { spawn "playerctl" "stop"; }
+  XF86AudioPrev          allow-when-locked=true     { spawn "playerctl" "previous"; }
+  XF86AudioNext          allow-when-locked=true     { spawn "playerctl" "next"; }
 
   // special keys
-  XF86MonBrightnessUp    allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh brightness-up"; }
-  XF86MonBrightnessDown  allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh brightness-down"; }
+  XF86MonBrightnessUp    allow-when-locked=true     { spawn "~/.config/scripts/osd.sh" "brightness-up"; }
+  XF86MonBrightnessDown  allow-when-locked=true     { spawn "~/.config/scripts/osd.sh" "brightness-down"; }
 
   // navigation
   Mod+Left              { focus-column-left; }
