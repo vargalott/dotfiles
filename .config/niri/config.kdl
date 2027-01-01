@@ -15,6 +15,10 @@ hotkey-overlay {
   hide-not-bound
 }
 
+clipboard {
+  disable-primary
+}
+
 
 //
 // MONITORS
@@ -60,6 +64,14 @@ input {
   }
 
   mouse {
+    accel-speed    0.25
+    accel-profile  "flat"
+  }
+
+  touchpad {
+    dwt
+    tap
+    tap-button-map "left-right-middle"
     accel-speed    0.25
     accel-profile  "flat"
   }
