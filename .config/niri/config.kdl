@@ -84,7 +84,7 @@ binds {
   // application bindings
   Mod+T            { spawn "foot"; }
   Mod+E            { spawn "luciole"; }
-  Mod+B            { spawn "zen-browser"; }
+  Mod+B            { spawn-sh "flatpak run org.ladybird.Ladybird"; }
   Mod+L            { spawn "hyprlock"; }
   Mod+R            { spawn-sh "$HOME/.config/scripts/dmenu.sh app"; }
   Mod+P            { spawn-sh "$HOME/.config/scripts/dmenu.sh power"; }
@@ -109,7 +109,7 @@ binds {
   Shift+Print      { screenshot; }
 
   // keyboard layout
-  Mod+Space        { spawn-sh "$HOME/.config/scripts/osd.sh toggle-layout"; }
+  Shift+Alt        { spawn-sh "$HOME/.config/scripts/osd.sh toggle-layout"; }
 
   // multimedia keys
   XF86AudioRaiseVolume   allow-when-locked=true     { spawn-sh "$HOME/.config/scripts/osd.sh volume-up"; }
@@ -292,6 +292,7 @@ window-rule {
   match app-id="^helium$"
   match app-id="^librewolf$"
   match app-id="^Tor Browser$"
+  match app-id="^org.ladybird.Ladybird$"
   match app-id="^org.telegram.desktop$"
   match app-id="^code$"
   match app-id="^dev.zed.Zed$"
